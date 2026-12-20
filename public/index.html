@@ -1,16 +1,115 @@
+
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>WebRTC Chat</title></head>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d17">
+
+  <title>WebRTC Chat</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
 <body>
-  <h3>Мой ID: <span id="myId">...</span></h3>
-  <div>
-    <input id="peerId" placeholder="ID собеседника">
-    <button id="connectBtn">Соединиться</button>
-  </div>
-  <div id="status">Не подключено</div>
-  <ul id="messages"></ul>
-  <input id="msgInput" placeholder="Сообщение...">
-  <button id="sendBtn">Отправить</button>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">W</div>
+        <div>
+          <h1>WebRTC Chat</h1>
+          <p>Private peer-to-peer messaging</p>
+        </div>
+      </div>
+
+      <div class="header-badge">
+        <span class="online-dot"></span>
+        P2P MESSENGER
+      </div>
+    </header>
+
+    <section class="connection-card">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CONNECTION</span>
+          <h2>Подключение</h2>
+        </div>
+        <span class="connection-icon">⌁</span>
+      </div>
+
+      <div class="my-id">
+        <span class="field-label">ВАШ ID</span>
+        <div class="id-value">
+          <span id="myId">...</span>
+        </div>
+      </div>
+
+      <div class="connect-form">
+        <label for="peerId">ID собеседника</label>
+
+        <div class="input-group">
+          <input
+            id="peerId"
+            type="text"
+            placeholder="Введите ID пользователя..."
+            autocomplete="off"
+          >
+
+          <button id="connectBtn" class="primary-btn">
+            Соединиться
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-container">
+        <span class="status-indicator"></span>
+        <span id="status">Не подключено</span>
+      </div>
+    </section>
+
+    <section class="chat-card">
+      <div class="chat-header">
+        <div class="chat-avatar">✦</div>
+
+        <div>
+          <h2>Сообщения</h2>
+          <p>Ваш защищённый канал связи</p>
+        </div>
+
+        <div class="chat-label">LIVE CHAT</div>
+      </div>
+
+      <div class="messages-container">
+        <ul id="messages">
+        </ul>
+      </div>
+
+      <div class="message-form">
+        <input
+          id="msgInput"
+          type="text"
+          placeholder="Напишите сообщение..."
+          autocomplete="off"
+        >
+
+        <button id="sendBtn" class="send-btn" aria-label="Отправить сообщение">
+          ↑
+        </button>
+      </div>
+
+      <div class="chat-footer">
+        <span>Сообщения передаются через WebRTC</span>
+        <span class="encryption-label">● DTLS</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>WEBRTC P2P CHAT</span>
+      <span>Built with Node.js & WebRTC</span>
+    </footer>
+  </main>
+
   <script type="module" src="/js/main.js"></script>
 </body>
 </html>

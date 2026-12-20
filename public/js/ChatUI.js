@@ -44,6 +44,10 @@ export class ChatUI {
 
   addMessage(who, text) {
     const li = document.createElement('li');
+
+    li.classList.add(
+      who === 'me' ? 'message--me' : 'message--peer'
+    );
     const prefix = who === 'me' ? 'Я' : 'Собеседник';
 
     li.textContent = `${prefix}: ${text}`;
