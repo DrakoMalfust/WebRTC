@@ -12,6 +12,7 @@ const signaling = new SignalingClient(
 const peer = new PeerConnectionManager({
   onStatus: (status) => ui.setStatus(status),
 
+
   onMessage: (text) => {
     ui.addMessage('peer', text);
   },
@@ -22,6 +23,12 @@ const peer = new PeerConnectionManager({
       to: peerId,
       candidate,
     });
+    // Интерфейс для автоматизированного тестирования
+    if (new URLSearchParams(location.search).has('testMode')) {
+      window.__testHooks = {
+        closeDataChannel: () => peer.closeDataChannel(),
+      };
+    }
   },
 });
 

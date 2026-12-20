@@ -143,19 +143,22 @@ export class PeerConnectionManager {
     };
 
     channel.onclose = () => {
-      this.onStatus('P2P соединение закрыто');
+      // Не перезаписываем статус, если всё соединение уже закрывается
+      if (this.peerId) {
+        this.onStatus('P2P соединение закрыто');
+      }
     };
 
     channel.onerror = (event) => {
-  const error = event.error;
+      const error = event.error;
 
-  if (error?.name === 'OperationError' &&
-      error?.message?.includes('Close called')) {
-    return;
-  }
+      if (error?.name === 'OperationError' &&
+        error?.message?.includes('Close called')) {
+        return;
+      }
 
-  console.error('DataChannel error:', error);
-};
+      console.error('DataChannel error:', error);
+    };
 
     channel.onmessage = (event) => {
       this.onMessage(event.data);
@@ -170,6 +173,17 @@ export class PeerConnectionManager {
 
     this.dc.send(text);
     return true;
+  }
+  // Закрытие только P2P-канала
+  closeDataChannel() {
+    if (!this.dc) {
+      return;
+    }
+
+    const channel = this.dc;
+    this.dc = null;
+
+    channel.close();
   }
 
   // Закрытие соединения
