@@ -7,45 +7,41 @@
   <meta name="theme-color" content="#0b0d17">
 
   <title>WebRTC Chat</title>
-
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
   <main class="app">
+
+    <!-- HEADER -->
     <header class="header">
       <div class="brand">
         <div class="brand-icon">W</div>
-        <div>
+
+        <div class="brand-info">
           <h1>WebRTC Chat</h1>
-          <p>Private peer-to-peer messaging</p>
+          <p>Peer-to-peer messaging</p>
         </div>
       </div>
 
-      <div class="header-badge">
-        <span class="online-dot"></span>
-        P2P MESSENGER
+      <div class="header-actions">
+        <span class="header-badge">
+          <span class="online-dot"></span>
+          P2P MESSENGER
+        </span>
       </div>
     </header>
 
+    <!-- CONNECTION BAR -->
     <section class="connection-card">
-      <div class="section-heading">
-        <div>
-          <span class="eyebrow">CONNECTION</span>
-          <h2>Подключение</h2>
-        </div>
-        <span class="connection-icon">⌁</span>
-      </div>
 
       <div class="my-id">
         <span class="field-label">ВАШ ID</span>
-        <div class="id-value">
-          <span id="myId">...</span>
-        </div>
+        <span id="myId">...</span>
       </div>
 
       <div class="connect-form">
-        <label for="peerId">ID собеседника</label>
+        <label for="peerId">ID СОБЕСЕДНИКА</label>
 
         <div class="input-group">
           <input
@@ -56,7 +52,7 @@
           >
 
           <button id="connectBtn" class="primary-btn">
-            Соединиться
+            Подключиться
             <span>→</span>
           </button>
         </div>
@@ -66,23 +62,27 @@
         <span class="status-indicator"></span>
         <span id="status">Не подключено</span>
       </div>
+
     </section>
 
+    <!-- CHAT -->
     <section class="chat-card">
-      <div class="chat-header">
-        <div class="chat-avatar">✦</div>
 
-        <div>
-          <h2>Сообщения</h2>
-          <p>Ваш защищённый канал связи</p>
+      <div class="chat-header">
+        <div class="chat-title">
+          <div class="chat-avatar">✦</div>
+
+          <div>
+            <h2>Сообщения</h2>
+            <p>Личная переписка</p>
+          </div>
         </div>
 
-        <div class="chat-label">LIVE CHAT</div>
+        <span class="chat-label">PRIVATE CHAT</span>
       </div>
 
       <div class="messages-container">
-        <ul id="messages">
-        </ul>
+        <ul id="messages"></ul>
       </div>
 
       <div class="message-form">
@@ -93,7 +93,11 @@
           autocomplete="off"
         >
 
-        <button id="sendBtn" class="send-btn" aria-label="Отправить сообщение">
+        <button
+          id="sendBtn"
+          class="send-btn"
+          aria-label="Отправить сообщение"
+        >
           ↑
         </button>
       </div>
@@ -102,12 +106,14 @@
         <span>Сообщения передаются через WebRTC</span>
         <span class="encryption-label">● DTLS</span>
       </div>
+
     </section>
 
     <footer class="footer">
       <span>WEBRTC P2P CHAT</span>
-      <span>Built with Node.js & WebRTC</span>
+      <span>Node.js · WebSocket · WebRTC</span>
     </footer>
+
   </main>
 
   <script type="module" src="/js/main.js"></script>
